@@ -73,7 +73,36 @@ footer{background:var(--navy);color:#fff;padding:25px 5%;display:flex;justify-co
 .search.search-disabled button{background:#d1d5db;color:#555}
 
 /* Jai Hind beside compact veterans tribute; existing site typography, colours and cards unchanged. */
-.hh-tribute-row{width:min(760px,96%);margin:14px auto 20px;display:flex;justify-content:center;align-items:center;gap:28px}
+/* APPROVED QUIZ ADDITION — proposal branch only */
+.hh-tribute-row{
+  width:min(1120px,98%);margin:14px auto 20px;
+  display:grid;grid-template-columns:auto minmax(250px,1fr) minmax(270px,320px);
+  justify-content:stretch;align-items:center;gap:20px
+}
+.hh-tribute-image-wrap{width:100%;max-width:460px}
+.hh-quiz-card{
+  align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+  min-height:190px;padding:18px 18px 14px;background:#0b1f3a;
+  border:2px solid #c6a45a;border-radius:12px;color:#fff;text-align:center;
+  box-shadow:0 7px 22px rgba(11,31,58,.14)
+}
+.hh-quiz-trophy{font-size:25px;line-height:1.1;margin-bottom:7px}
+.hh-quiz-title{font-size:clamp(21px,2.1vw,27px);font-weight:900;line-height:1.12;margin:0 0 8px;color:#fff}
+.hh-quiz-title span{color:#e0bd69}
+.hh-quiz-description{font-size:13px;line-height:1.4;margin:0 0 13px;color:#fff}
+.hh-quiz-button{
+  display:block;padding:12px 10px;border-radius:7px;background:#e0bd69;color:#0b1f3a;
+  font-size:14px;font-weight:900;letter-spacing:.035em;text-decoration:none
+}
+.hh-quiz-button:hover,.hh-quiz-button:focus{background:#f0d58e;color:#0b1f3a}
+.hh-quiz-note{margin:9px -18px -14px;padding:7px 5px;background:#f2d46e;color:#172b45;
+  font-size:11px;font-weight:800;border-radius:0 0 9px 9px}
+@media(max-width:760px){
+  .hh-tribute-row{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;width:96%}
+  .hh-jai-hind{font-size:clamp(25px,7vw,36px)}
+  .hh-tribute-image-wrap{width:min(100%,460px)}
+  .hh-quiz-card{width:min(100%,420px);min-height:0;padding:17px 16px 13px}
+}
 .hh-jai-hind{flex:0 0 auto;color:var(--navy);font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .hh-tribute-image-wrap{width:min(460px,65%);height:auto;aspect-ratio:600/286;margin:0;position:relative;overflow:hidden;background:transparent!important}
 .hh-tribute-image-wrap img{position:absolute!important;display:block!important;width:200%!important;max-width:none!important;height:auto!important;left:-50%!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:initial!important}
@@ -308,6 +337,16 @@ footer .footer-links #hh-visitor-counter{color:var(--gold);font-family:inherit;f
   }
 }
 
+
+/* Final precedence: keep approved tribute + Quiz layout on desktop and mobile */
+.hh-tribute-row{width:min(1120px,98%);margin:14px auto 20px;display:grid;grid-template-columns:auto minmax(250px,1fr) minmax(270px,320px);justify-content:stretch;align-items:center;gap:20px}
+.hh-tribute-image-wrap{width:100%;max-width:460px}
+@media(max-width:760px){
+  .hh-tribute-row{grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;width:96%;margin:12px auto 18px}
+  .hh-jai-hind{font-size:clamp(25px,7vw,36px)}
+  .hh-tribute-image-wrap{width:min(100%,460px)}
+  .hh-quiz-card{width:min(100%,420px);min-height:0;padding:17px 16px 13px}
+}
 </style>
 </head><body>
 <header class="mast">
@@ -3549,6 +3588,13 @@ M8VASEREREREdKYYCImIiIiIiM4UAyEREREREdGZYiAkIiIiIiI6UwyERERE
 REREZ4qBkIiIiIiI6EwxEBIREREREZ0pBkIiIiIiIqIzxUBIRERERER0phgI
 iYiIiIiIztT/AVKGKlj/gTM4AAAAAElFTkSuQmCC
 " alt="Tribute to India's veterans and the Army, Navy and Air Force">
+</div>
+<div class="hh-quiz-card" id="hh-quiz-card" aria-label="ECHS readiness quiz">
+  <div class="hh-quiz-trophy" aria-hidden="true">🏆</div>
+  <h3 class="hh-quiz-title">Are you<br/><span>ECHS ready?</span></h3>
+  <p class="hh-quiz-description">10-question quiz. Result not shared.</p>
+  <a class="hh-quiz-button" href="https://echscoregroup.github.io/ECHS-QUIZ/quiz/" target="_blank" rel="noopener noreferrer">TAKE THE QUIZ</a>
+  <div class="hh-quiz-note" aria-hidden="true"></div>
 </div>
 </div>
 
