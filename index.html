@@ -347,6 +347,20 @@ footer .footer-links #hh-visitor-counter{color:var(--gold);font-family:inherit;f
   .hh-tribute-image-wrap{width:min(100%,460px)}
   .hh-quiz-card{width:min(100%,420px);min-height:0;padding:17px 16px 13px}
 }
+
+/* MAP BOX ADDITION: map box left, flags centre with small JAI HIND caption, quiz right */
+.hh-tribute-row{grid-template-columns:minmax(270px,320px) minmax(250px,1fr) minmax(270px,320px)}
+.hh-flags-col{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.hh-flags-col .hh-tribute-image-wrap{width:100%}
+.hh-flags-col .hh-jai-hind{font-size:15px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;text-align:center}
+.hh-map-card .hh-quiz-title{font-size:clamp(19px,1.8vw,23px);margin-bottom:14px}
+@media(max-width:760px){
+  .hh-tribute-row{grid-template-columns:minmax(0,1fr)}
+  .hh-map-card{order:1}
+  #hh-quiz-card{order:2}
+  .hh-flags-col{order:3;width:min(100%,460px)}
+  .hh-flags-col .hh-jai-hind{font-size:14px}
+}
 </style>
 </head><body>
 <header class="mast">
@@ -370,7 +384,13 @@ footer .footer-links #hh-visitor-counter{color:var(--gold);font-family:inherit;f
 <p contenteditable="true">Reliable information, clearly organised to help you take the next step.</p>
 </section>
 <div class="hh-tribute-row" aria-label="Jai Hind and tribute to India's veterans and three services">
-<div class="hh-jai-hind">JAI HIND</div>
+<div class="hh-quiz-card hh-map-card" id="hh-map-card" aria-label="Empanelled hospitals and polyclinics map">
+  <div class="hh-quiz-trophy" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64" style="display:block;margin:0 auto" focusable="false"><rect x="4" y="4" width="56" height="56" rx="10" fill="#ffffff"/><rect x="25" y="12" width="14" height="40" rx="2" fill="#e5322d"/><rect x="12" y="25" width="40" height="14" rx="2" fill="#e5322d"/></svg></div>
+  <h3 class="hh-quiz-title">Click &amp; Get<br/><span>Empanelled Hospitals &amp; Polyclinics</span><br/>on a Map</h3>
+  <a class="hh-quiz-button" href="https://echscoregroup.github.io/hospmap/" target="_blank" rel="noopener noreferrer">OPEN THE MAP</a>
+  <div class="hh-quiz-note" aria-hidden="true"></div>
+</div>
+<div class="hh-flags-col">
 <div class="hh-tribute-image-wrap">
 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAFXCAIAAAA9OiAFAAEAAElEQVR4nOz9
 eZAt2X3fiX1/v3NOZt6l9nprv9ev9w3oRmMhVpLgIo5ESaAoyhIlMeSRRdmW
@@ -3588,6 +3608,8 @@ M8VASEREREREdKYYCImIiIiIiM4UAyEREREREdGZYiAkIiIiIiI6UwyERERE
 REREZ4qBkIiIiIiI6EwxEBIREREREZ0pBkIiIiIiIqIzxUBIRERERER0phgI
 iYiIiIiIztT/AVKGKlj/gTM4AAAAAElFTkSuQmCC
 " alt="Tribute to India's veterans and the Army, Navy and Air Force">
+</div>
+<div class="hh-jai-hind">JAI HIND</div>
 </div>
 <div class="hh-quiz-card" id="hh-quiz-card" aria-label="ECHS readiness quiz">
   <div class="hh-quiz-trophy" aria-hidden="true">🏆</div>
