@@ -3754,4 +3754,36 @@ loadPublicNews();
     console.warn('HH visitor counter could not be loaded:',error);
   }
 })();
-</script></body></html>
+</script><style id="hh-service-boxes">
+.card.hh-box{position:relative;color:#fff;text-align:center;align-items:center;border:3px solid #ffd45c;box-shadow:0 10px 26px rgba(11,31,58,.28);transition:transform .15s}
+.card.hh-box:hover{transform:translateY(-4px)}
+.hh-army{background:linear-gradient(160deg,#c9202c,#7d0f18)}
+/* order left to right: Army, Navy, Air Force, all three */
+.hh-air{background:linear-gradient(160deg,#14306e,#061433)}
+.hh-navy{background:linear-gradient(160deg,#1a78bd,#0c4c80)}
+.hh-tri{background:linear-gradient(180deg,#b81c28 0 62px,#0d2257 62px calc(100% - 60px),#1a78bd calc(100% - 60px) 100%)}
+.card.hh-box .num{color:#ffd45c}.card.hh-box .bar{background:#ffd45c;margin:8px 0}
+.card.hh-box h4{color:#fff;margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.07em}
+.card.hh-box h4 small{display:block;font-size:11px;font-weight:600;opacity:.82;margin:5px 0}
+.card.hh-box h4 b{display:block;color:#ffd45c;font-family:"Arial Black","Segoe UI Black",Arial,sans-serif;font-weight:900;line-height:1.05;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hh-army h4 b{font-size:clamp(24px,2.3vw,30px)}
+.hh-air h4 b{font-size:clamp(23px,2.2vw,29px)}
+.hh-navy h4 b{font-size:clamp(44px,4.4vw,58px);letter-spacing:.03em}
+.hh-tri h4 b{font-size:clamp(46px,4.6vw,60px);letter-spacing:.04em;margin-top:8px}
+.card.hh-box p{color:rgba(255,255,255,.84);font-size:12px}
+.card.hh-box a{display:block;width:100%;box-sizing:border-box;padding:14px 8px;margin-top:auto;border-radius:9px;background:#ffd45c;color:#0b1f3a;font-size:12.5px}
+.card.hh-box a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card.hh-box a:focus-visible{outline:3px solid #fff}
+
+</style>
+<script id="hh-service-boxes-script">
+(function(){
+ var cards=document.querySelectorAll('.cards .card');if(cards.length!==4)return;
+ var look=[['hh-army','<b>IMMEDIATE<br>WATCH</b><small>MOST USEFUL VIDEOS</small>',/IMMEDIATE WATCH/],
+  ['hh-air','<b>SITUATION<br>SOLUTION</b>',/SITUATION/],
+  ['hh-navy','<small>ECHS LATEST</small><b>NEWS</b>',/NEWS/],
+  ['hh-tri','<small>ECHS BENEFICIARY VIRTUAL ASSISTANT</small><b>EBVA</b>',/EBVA/]];
+ for(var i=0;i<4;i++){var h=cards[i].querySelector('h4');if(!h||!look[i][2].test(h.textContent))continue;cards[i].classList.add('hh-box',look[i][0]);h.innerHTML=look[i][1];if(i===3){var l=cards[i].querySelector('a');if(l)l.textContent='LAUNCH TO GET ANSWERS ↗';}}
+})();
+</script>
+</body></html>
